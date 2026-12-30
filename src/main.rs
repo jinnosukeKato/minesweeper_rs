@@ -1,3 +1,5 @@
+use core::fmt;
+
 /// セルの内部状態
 #[derive(Copy, Clone, PartialEq)]
 enum CellContent {
@@ -24,23 +26,37 @@ struct Cell {
     view: CellView,
 }
 
+impl fmt::Debug for Cell {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        use CellContent::*;
+        use CellView::*;
+
+        match &self.view {
+            &Hidden => write!(f, " "),
+            &Flagged => write!(f, "P"),
+            &Revealed => match &self.content {
+                &Mine => write!(f, "B"),
+                &Empty => write!(f, " "),
+                &Adjacent(n) => write!(f, "{}", n),
+            },
+        }
+    }
+}
+
 fn main() {
+    /// 盤面の縦横の大きさ
+    const SIZE: usize = 9;
+
     // 盤面を表す 添字は行，列の順
-    let map: [[Cell; 9]; 9] = [[Cell {
+    let map: [[Cell; SIZE]; SIZE] = [[Cell {
         content: CellContent::Empty,
         view: CellView::Hidden,
-    }; 9]; 9];
+    }; SIZE]; SIZE];
 
+    // 盤面表示
     for row in map {
         for cell in row {
-            print!(
-                "{}",
-                if cell.view == CellView::Hidden {
-                    "o"
-                } else {
-                    "why u can see this?"
-                }
-            );
+            print!("{:?}", cell);
         }
         print!("\n");
     }
