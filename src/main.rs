@@ -25,10 +25,11 @@ struct Cell {
 }
 
 fn main() {
+    // 盤面を表す 添字は行，列の順
     let map: [[Cell; 9]; 9] = [[Cell {
         content: CellContent::Empty,
         view: CellView::Hidden,
-    }; 9]; 9]; // 盤面を表す 添字は行，列の順
+    }; 9]; 9];
 
     for row in map {
         for cell in row {
