@@ -49,23 +49,31 @@ const SIZE: usize = 9;
 /// 地雷の数
 const MINES: usize = 10;
 
-fn init_map() -> [[Cell; SIZE]; SIZE] {
+/// 与えられたサイズでマップを初期化して返す
+/// N*Nのマップにmines個の地雷を仕込む
+fn init_map(n: usize, mines: usize) -> Vec<Vec<Cell>> {
     // 盤面を表す 添字は行，列の順
-    let mut map: [[Cell; SIZE]; SIZE] = [[Cell {
-        content: CellContent::Empty,
-        view: CellView::Hidden,
-    }; SIZE]; SIZE];
+    let mut map = vec![
+        vec![
+            Cell {
+                content: CellContent::Empty,
+                view: CellView::Hidden,
+            };
+            n
+        ];
+        n
+    ];
 
-    // 0からSIZE*SIZEまでの間でMINES点をサンプルしてイテレーション
-    for n in rand::seq::index::sample(&mut rand::rng(), SIZE * SIZE, MINES) {
-        map[n / SIZE][n % SIZE].content = CellContent::Mine;
+    // 0からn*nまでの間でmines点をサンプルしてイテレーション
+    for i in rand::seq::index::sample(&mut rand::rng(), n * n, mines) {
+        map[i / n][i % n].content = CellContent::Mine;
     }
 
     return map;
 }
 
 fn main() {
-    let map = init_map();
+    let map = init_map(SIZE, MINES);
 
     // 盤面表示
     for row in map {
