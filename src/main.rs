@@ -83,3 +83,24 @@ fn main() {
         print!("\n");
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 地雷の数が設定通りになっているか検証する
+    #[test]
+    fn assert_num_of_mines() {
+        let n = 10;
+        let mines = 2;
+
+        let map = init_map(n, mines);
+        assert_eq!(
+            map.iter()
+                .flatten()
+                .filter(|c| c.content == CellContent::Mine)
+                .count(),
+            mines
+        );
+    }
+}
