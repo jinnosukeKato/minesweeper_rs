@@ -64,9 +64,30 @@ fn init_map(n: usize, mines: usize) -> Vec<Vec<Cell>> {
         n
     ];
 
+    // 地雷をmine個仕込む
     // 0からn*nまでの間でmines点をサンプルしてイテレーション
     for i in rand::seq::index::sample(&mut rand::rng(), n * n, mines) {
         map[i / n][i % n].content = CellContent::Mine;
+    }
+
+    // 地雷の近傍1マス，計8マスに数値を設定する
+    for y in 0..n {
+        for x in 0..n {
+            if map[y][x].content != CellContent::Mine {
+                continue;
+            }
+
+            for ny in y.saturating_sub(1)..=(y + 1).min(n - 1) {
+                for nx in x.saturating_sub(1)..=(x + 1).min(n - 1) {
+                    let content = &mut map[ny][nx].content;
+                    *content = match *content {
+                        CellContent::Mine => CellContent::Mine,
+                        CellContent::Empty => CellContent::Adjacent(1),
+                        CellContent::Adjacent(k) => CellContent::Adjacent(k + 1),
+                    };
+                }
+            }
+        }
     }
 
     return map;
