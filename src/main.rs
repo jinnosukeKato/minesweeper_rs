@@ -31,13 +31,13 @@ impl fmt::Debug for Cell {
         use CellContent::*;
         use CellView::*;
 
-        match &self.view {
-            &Hidden => write!(f, " "),
-            &Flagged => write!(f, "P"),
-            &Revealed => match &self.content {
-                &Mine => write!(f, "B"),
-                &Empty => write!(f, " "),
-                &Adjacent(n) => write!(f, "{}", n),
+        match self.view {
+            Hidden => write!(f, " "),
+            Flagged => write!(f, "P"),
+            Revealed => match &self.content {
+                Mine => write!(f, "B"),
+                Empty => write!(f, " "),
+                Adjacent(n) => write!(f, "{}", n),
             },
         }
     }
